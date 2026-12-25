@@ -28,11 +28,11 @@ Or install `requirements.txt` then run `streamlit run app.py`. Tests: `pip insta
 
 1. Get a Rainforest API account and **new key**. If your earlier key was committed to public GitHub, **revoke/rotate it** at the provider before reusing the integration. Removing `.env` from a branch does NOT erase it from Git history.
 2. Set `RAINFOREST_API_KEY` in Streamlit Community Cloud → App settings → Secrets (never in code, logs, `.env` tracked files, or URL). For local use `export RAINFOREST_API_KEY='...'` in the shell or create local `.streamlit/secrets.toml` from the example (ignored in Git).
-3. In sidebar choose *Rainforest API results*. API calls may use your paid quota. Provider credentials are never sent to the browser directly.
+3. *Rainforest provider search* then appears in the sidebar. Every visitor can use it, so leave the key out of a public demo. API calls may use your paid quota. Provider credentials are never sent to the browser directly.
 
 ## Streamlit Community Cloud
 
-Deploy the `main` or `zyvro-v2-safe-demo` branch using `app.py` as the main file. The public demo works **without keys**. When the branch is reviewed and merged, the live app may redeploy automatically if connected to the same repository/branch.
+Deploy the `main` branch using `app.py` as the main file. The public demo works **without keys**. When the branch is reviewed and merged, the live app may redeploy automatically if connected to the same repository/branch.
 
 ## Security
 

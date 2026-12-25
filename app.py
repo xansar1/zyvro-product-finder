@@ -16,7 +16,7 @@ from zyvro.catalog import CATALOG, select_demo
 from zyvro.analytics import COMPONENT_WEIGHTS, economics, frame_for_table, rank_candidates
 from zyvro.providers import ProviderError, fetch_amazon, MARKETS
 
-st.set_page_config(page_title='ZYVRO AI | Research Studio', page_icon='🔎', layout='wide', initial_sidebar_state='expanded')
+st.set_page_config(page_title='ZYVRO AI | Research Studio', page_icon='🔎', layout='wide', initial_sidebar_state='auto')
 st.markdown('''<style>
 :root{--mint:#8bf8d7;--muted:#94a8c5;--stroke:#293f5a}
 [data-testid="stAppViewContainer"]{background:radial-gradient(circle at 83% 1%,#251f48 0,transparent 34%),radial-gradient(circle at 5% 88%,#0a2930 0,transparent 26%),#080e1b;color:#edf5ff}
@@ -52,7 +52,9 @@ def private_api_key() -> str:
 
 st.sidebar.markdown('''<div class="z-brand"><div class="z-logo">✧</div><div><b>zyvro<span style="color:#86f8dc">.ai</span></b><small>PRODUCT RESEARCH STUDIO</small></div></div>''',unsafe_allow_html=True)
 st.sidebar.caption('WORKSPACE / RESEARCH MODE')
-mode = st.sidebar.radio('Data source', ['Fictional demo catalog','Rainforest provider search'],label_visibility='visible')
+# Live search is offered only where a key is configured, so the public demo needs none.
+sources = ['Fictional demo catalog'] + (['Rainforest provider search'] if private_api_key() else [])
+mode = st.sidebar.radio('Data source', sources, label_visibility='visible')
 if mode == 'Fictional demo catalog':
     st.sidebar.success('Fictional demo records · 70 items')
     keyword = st.sidebar.text_input('Search fictional catalog',placeholder='e.g. laptop, pet, travel')
